@@ -1,0 +1,560 @@
+{
+  "01-surface-v4": {
+    "key": "01-surface-v4",
+    "name": "V4 曲面",
+    "appearance": "anchor",
+    "geometry": "depth-completion",
+    "anchor_weight": 4.0,
+    "files": {
+      "__init__.py": "ff00e697ba513671e316cb6c24d53d22203d400d3dbea37fa73ee9348f5167c0",
+      "appearance.py": "a49a732d84259152d77b3cc3866ef4ce7436c18796c20fb583baa271be7e014c",
+      "bootstrap.py": "461353e99824c12faf918a0079dcfb72661efc0a4e2294ded46c887a9f82464c",
+      "camera_prior.py": "6c8bb2f6f2187ff57bbc8335e9f48b2f793ac9a722edceb066e8da96835e5cec",
+      "crosscheck_run.py": "ec43b1c63840af0de50996dacc6b3eb2209d3e8691cbd8963ccc85ef1e0ec72d",
+      "depth_anything.py": "289cbcc52f97c08c80c895ca1a3d81549a5532dcc998cf1f8f948c7c3d363702",
+      "diagnose.py": "450576672f3e62fbddda75e91dbc29ba8297d90a5cd16d94e2eeade52205f337",
+      "geometry_verify.py": "7d1684103a7da260f8805344601c573789788707e6b765fe8becd1bca746760c",
+      "offset_rank.py": "d1d37279514976249e7540340cc0773b801a58470b1cb9591d9d55b33540e4a6",
+      "prepare.py": "8c53856626b4ec45db095c9937518224731c3666fc47e5792dafdef6fd2a711b",
+      "protocol.py": "bab2d03353c75c77dd82cf803244f9d5a1597eb15e7c69a3bc4055033617212a",
+      "ranking.py": "ca0d89826dfeedf1f1416413530f48aa6e24b900a59cc7730cf81fe2dfbb718d",
+      "reciprocal.py": "0ff3be37e8562c5d1a5ca7f6e7b02df4f20ba7042b0c52388ce5f5d4195da60a",
+      "retrain_baseline.py": "44ea984099c9cb6a59b977f9b0f61115c3dccbe52c3f365033ff9489cf24947c",
+      "scoring.py": "77e7371aaff21a1bc8e334068a3248fc44990a168f46ab6b0aacf6049d24dcd0",
+      "sparse_k_reciprocal.py": "a6e7dbb9007caba9f1b38b7a01fafd0394986a93e6dcfd4bf719399e737964d5",
+      "stable_run.py": "5178dabf1d118a071b936cedab6b5b55a637173a6fae4074494a65e774caa75b",
+      "storage.py": "a9ac790b88ae76c3d4ebb2fb5a3389c5c9ef8e218aa1ba69cb8b0befb047edb9",
+      "surface_match.py": "caf94dd47865208f4c3292622afc5d32d513be8a17013f9e3f57efda073f7517",
+      "surface_pool_features.py": "9665aefb6a28e718ab19dd317bc62dab0198095c42ae12d8cc79c5e6ffeb3c0f",
+      "surface_pool_rank.py": "5d6990d97e950d421587084e6d07ee2396a50e800932387f32193e6d5b125dae",
+      "surface_pool_upgrade.py": "1678d45ecb07a7a1f8e8d4b989f1a8d8ad007077b0ba3fcbb9162e514f2ed312",
+      "surface_upgrade.py": "5d36d93ca74197c1f8b8e950ca904ca16d277c0e1afa9d41895339ab9c90b86a",
+      "surface_upgrade_features.py": "be2cfd1ecda5885d3bbd108356ca68069d31584eb5a1aef869099e5d83b03286",
+      "surface_upgrade_rank.py": "596210c1b17b69dfedce2e7114dafe45ed86195a3320a0e3372787400fd97a2d",
+      "surface_completion_features.py": "0e18c5e278ecac426398e2239cb0e3a4b726c35d3e11c6ba6986b192314f71ed",
+      "surface_completion_rank.py": "3ccc078cc026e19777a28a170a31ab0ce9890e25cd67f293e834aea807ac1fce",
+      "surface_completion_upgrade.py": "4348b242c07db2bb07605896d6560c76e77f948892330d1b11a859584a471045",
+      "surface_local_features.py": "d678049b7b46a8662e956cb60255a0baca140137616eebacc926881b7cb78c4b",
+      "surface_local_rank.py": "62c518c7ebace5a8509fe14aa84afca1a634ef0f42e31c33a53d1b1857b80e8e",
+      "surface_local_upgrade.py": "252d4f2a4e037ae4dddfafa81db114d4d84dd8d46b6fbb54f2cb62af4fabc399"
+    },
+    "recipe": {
+      "variant": "mixed_completion",
+      "weight": 0.5,
+      "selected_stage": "reranked",
+      "settings": {
+        "version": 1,
+        "reference": {
+          "version": 1,
+          "reference": {
+            "version": 5,
+            "geometry_source": {
+              "estimator": "Depth Anything V2 Small",
+              "weights_sha256": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
+              "upstream_commit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+              "input_hw": [
+                280,
+                140
+              ],
+              "grid_hw": [
+                16,
+                8
+              ],
+              "vertical_fov_degrees": 55.0,
+              "disparity_slope": 0.5
+            },
+            "view_check": {
+              "crops": [
+                "original",
+                "horizontal_reflection"
+              ],
+              "disparity_scale": 0.35,
+              "normal_angle_scale_radians": 0.6
+            },
+            "plane_grid": [
+              0.0,
+              0.004,
+              0.012,
+              0.03
+            ],
+            "geometry_grid": [
+              0.004,
+              0.012,
+              0.03,
+              0.06
+            ],
+            "candidates": [
+              "relations",
+              "layers",
+              "combined"
+            ],
+            "graph": [
+              20,
+              6,
+              0.3
+            ],
+            "neighbors": [
+              64,
+              32
+            ],
+            "time_strength": 0.25,
+            "time_smoothing": 1500,
+            "rank_tolerance": 0.005,
+            "training_temperature": 0.065,
+            "ridge": 0.06
+          },
+          "pool_features": [
+            "head_visible_cosine",
+            "torso_visible_cosine",
+            "arms_visible_cosine",
+            "legs_visible_cosine",
+            "feet_visible_cosine",
+            "shared_mean_cosine",
+            "best_two_cosine",
+            "shared_mean_euclidean"
+          ],
+          "grid": [
+            16,
+            8
+          ],
+          "log_depth_scale": 0.072,
+          "steps": 4,
+          "permuted_seed": 25123,
+          "plane_offset_fraction": 0.25,
+          "candidates": {
+            "shared_plane_head": [
+              [
+                0.0,
+                0.12,
+                0.03
+              ],
+              [
+                0.015,
+                0.12,
+                0.03
+              ],
+              [
+                0.03,
+                0.12,
+                0.03
+              ],
+              [
+                0.015,
+                0.22,
+                0.03
+              ],
+              [
+                0.03,
+                0.22,
+                0.0
+              ],
+              [
+                0.015,
+                0.16,
+                0.055
+              ]
+            ],
+            "learned_depth_delta": [
+              [
+                0.0,
+                0.01,
+                0.03
+              ],
+              [
+                0.015,
+                0.01,
+                0.03
+              ],
+              [
+                0.03,
+                0.01,
+                0.03
+              ],
+              [
+                0.015,
+                0.022,
+                0.03
+              ],
+              [
+                0.03,
+                0.022,
+                0.0
+              ],
+              [
+                0.015,
+                0.013,
+                0.055
+              ]
+            ],
+            "pooled_euclidean": [
+              [
+                0.0,
+                0.3,
+                0.03
+              ],
+              [
+                0.015,
+                0.3,
+                0.03
+              ],
+              [
+                0.03,
+                0.3,
+                0.03
+              ],
+              [
+                0.015,
+                0.55,
+                0.03
+              ],
+              [
+                0.03,
+                0.55,
+                0.0
+              ],
+              [
+                0.015,
+                0.42,
+                0.055
+              ]
+            ]
+          }
+        },
+        "max_steps": 3,
+        "max_neighbors": 4,
+        "link_precision": 0.992,
+        "features": [
+          "native_completed_delta",
+          "native_part_delta",
+          "prototype_completed_delta",
+          "best_prototype_delta",
+          "joint_native_visibility_gain",
+          "joint_prototype_visibility_gain"
+        ],
+        "variant_grids": {
+          "native_completion": [
+            0.18,
+            0.34,
+            0.5,
+            0.68,
+            0.85
+          ],
+          "mixed_completion": [
+            0.18,
+            0.34,
+            0.5,
+            0.68,
+            0.85
+          ],
+          "fitted_completion": [
+            0.018,
+            0.035,
+            0.05,
+            0.065,
+            0.085
+          ]
+        }
+      },
+      "dataset": "occluded-duke",
+      "cadence": 120,
+      "reference_recipe": {
+        "variant": "learned_depth_delta",
+        "selected_stage": "reranked",
+        "weights": [
+          0.015,
+          0.013,
+          0.055
+        ],
+        "settings": {
+          "version": 1,
+          "reference": {
+            "version": 5,
+            "geometry_source": {
+              "estimator": "Depth Anything V2 Small",
+              "weights_sha256": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
+              "upstream_commit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+              "input_hw": [
+                280,
+                140
+              ],
+              "grid_hw": [
+                16,
+                8
+              ],
+              "vertical_fov_degrees": 55.0,
+              "disparity_slope": 0.5
+            },
+            "view_check": {
+              "crops": [
+                "original",
+                "horizontal_reflection"
+              ],
+              "disparity_scale": 0.35,
+              "normal_angle_scale_radians": 0.6
+            },
+            "plane_grid": [
+              0.0,
+              0.004,
+              0.012,
+              0.03
+            ],
+            "geometry_grid": [
+              0.004,
+              0.012,
+              0.03,
+              0.06
+            ],
+            "candidates": [
+              "relations",
+              "layers",
+              "combined"
+            ],
+            "graph": [
+              20,
+              6,
+              0.3
+            ],
+            "neighbors": [
+              64,
+              32
+            ],
+            "time_strength": 0.25,
+            "time_smoothing": 1500,
+            "rank_tolerance": 0.005,
+            "training_temperature": 0.065,
+            "ridge": 0.06
+          },
+          "pool_features": [
+            "head_visible_cosine",
+            "torso_visible_cosine",
+            "arms_visible_cosine",
+            "legs_visible_cosine",
+            "feet_visible_cosine",
+            "shared_mean_cosine",
+            "best_two_cosine",
+            "shared_mean_euclidean"
+          ],
+          "grid": [
+            16,
+            8
+          ],
+          "log_depth_scale": 0.072,
+          "steps": 4,
+          "permuted_seed": 25123,
+          "plane_offset_fraction": 0.25,
+          "candidates": {
+            "shared_plane_head": [
+              [
+                0.0,
+                0.12,
+                0.03
+              ],
+              [
+                0.015,
+                0.12,
+                0.03
+              ],
+              [
+                0.03,
+                0.12,
+                0.03
+              ],
+              [
+                0.015,
+                0.22,
+                0.03
+              ],
+              [
+                0.03,
+                0.22,
+                0.0
+              ],
+              [
+                0.015,
+                0.16,
+                0.055
+              ]
+            ],
+            "learned_depth_delta": [
+              [
+                0.0,
+                0.01,
+                0.03
+              ],
+              [
+                0.015,
+                0.01,
+                0.03
+              ],
+              [
+                0.03,
+                0.01,
+                0.03
+              ],
+              [
+                0.015,
+                0.022,
+                0.03
+              ],
+              [
+                0.03,
+                0.022,
+                0.0
+              ],
+              [
+                0.015,
+                0.013,
+                0.055
+              ]
+            ],
+            "pooled_euclidean": [
+              [
+                0.0,
+                0.3,
+                0.03
+              ],
+              [
+                0.015,
+                0.3,
+                0.03
+              ],
+              [
+                0.03,
+                0.3,
+                0.03
+              ],
+              [
+                0.015,
+                0.55,
+                0.03
+              ],
+              [
+                0.03,
+                0.55,
+                0.0
+              ],
+              [
+                0.015,
+                0.42,
+                0.055
+              ]
+            ]
+          }
+        },
+        "dataset": "occluded-duke",
+        "original_recipe": {
+          "dataset": "occluded-duke",
+          "settings": {
+            "version": 5,
+            "geometry_source": {
+              "estimator": "Depth Anything V2 Small",
+              "weights_sha256": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
+              "upstream_commit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+              "input_hw": [
+                280,
+                140
+              ],
+              "grid_hw": [
+                16,
+                8
+              ],
+              "vertical_fov_degrees": 55.0,
+              "disparity_slope": 0.5
+            },
+            "view_check": {
+              "crops": [
+                "original",
+                "horizontal_reflection"
+              ],
+              "disparity_scale": 0.35,
+              "normal_angle_scale_radians": 0.6
+            },
+            "plane_grid": [
+              0.0,
+              0.004,
+              0.012,
+              0.03
+            ],
+            "geometry_grid": [
+              0.004,
+              0.012,
+              0.03,
+              0.06
+            ],
+            "candidates": [
+              "relations",
+              "layers",
+              "combined"
+            ],
+            "graph": [
+              20,
+              6,
+              0.3
+            ],
+            "neighbors": [
+              64,
+              32
+            ],
+            "time_strength": 0.25,
+            "time_smoothing": 1500,
+            "rank_tolerance": 0.005,
+            "training_temperature": 0.065,
+            "ridge": 0.06
+          },
+          "development_signature": "fc4e170952fafd860b730b3efb90344319f791125293ceabba52dfed9d95b1f7",
+          "development_data_sha256": "2a43e65358d6fb5f6b0ec4c96a08d60389e24076d8d7de32dcbc83f47466ddb5",
+          "plane_weight": 0.0,
+          "geometry_weight": 0.03,
+          "variant": "combined",
+          "selection_columns": [
+            "rank_safe",
+            "worst_fold_stage_map_delta",
+            "mean_map_delta",
+            "mean_rank1_delta",
+            "negative_weight"
+          ]
+        },
+        "candidates": [
+          "shared_plane_head",
+          "learned_depth_delta",
+          "pooled_euclidean"
+        ],
+        "iterations": 16,
+        "selection_columns": [
+          "rank_and_map_guard",
+          "rank1_delta",
+          "lowest_fold_rank1_delta",
+          "pool_direction",
+          "lowest_pool_control_map_delta",
+          "lowest_fold_map_delta",
+          "negative_mean_correction"
+        ],
+        "plane_weight": 0.015,
+        "pool_weight": 0.013,
+        "geometry_weight": 0.055,
+        "development_signature": "fc4e170952fafd860b730b3efb90344319f791125293ceabba52dfed9d95b1f7",
+        "development_data_sha256": "2a43e65358d6fb5f6b0ec4c96a08d60389e24076d8d7de32dcbc83f47466ddb5"
+      },
+      "reference_development_sha256": "1f8ea93cfa18bde47af02e78578394fc1e0444781e059b7795f4e8a497f0d90f",
+      "candidates": [
+        "native_completion",
+        "mixed_completion",
+        "fitted_completion"
+      ],
+      "iterations": 16,
+      "development_signature": "fc4e170952fafd860b730b3efb90344319f791125293ceabba52dfed9d95b1f7",
+      "development_data_sha256": "2a43e65358d6fb5f6b0ec4c96a08d60389e24076d8d7de32dcbc83f47466ddb5",
+      "selection_columns": [
+        "rank_and_map_guard",
+        "rank1_gain",
+        "weakest_fold_rank1_gain",
+        "depth_completion_support",
+        "depth_completion_map_gain",
+        "weakest_fold_map_gain",
+        "negative_strength"
+      ]
+    },
+    "historical_recipe_path": "DAv2_DepthCompletion_Surface_v4/unfreeze100/history/surface-v4/occluded-duke/recipe.json",
+    "historical_recipe_sha256": "2deda255ff1d947b555f5ca25dfb7b7b2eab69ffe73d258efa5de36edd6bd32b"
+  }
+}

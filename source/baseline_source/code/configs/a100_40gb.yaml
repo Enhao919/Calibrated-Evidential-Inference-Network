@@ -1,0 +1,81 @@
+data_root: ../data/Occluded-Duke
+method: pso
+part_policy: anatomical8
+identity_masks_detached: false
+head_architecture: vei
+bpbreid_msf: true
+single_erase_probability: 0.0
+sgd_nesterov: true
+parsing_supervision: flat
+curriculum_epoch_offset: 0
+view_layout: budget2_intervention
+learnable_scales: true
+visibility_min_tokens: 2
+supervision_min_pixels: 32
+supervision_min_retained: 0.25
+contrast_temperature: 0.1
+contrast_robust: true
+contrast_start: 10
+contrast_ramp: 20
+retrieval_rule: legacy
+label_signature: null
+validation_fraction: 0.0
+validation_seed: 42
+validation_signature: null
+thin_best: false
+force_view: null
+pretrained: ../pretrained/swin_base.pth
+label_root: ../data/occlusion_labels
+output_dir: ../outputs/pso_solider
+image_size:
+- 384
+- 128
+feature_dim: 256
+semantic_weight: 0.2
+drop_path: 0.1
+visibility_threshold: 0.45
+checkpointing: true
+global_only: false
+batch_size: 32
+instances: 4
+test_batch_size: 64
+workers: 8
+epochs: 120
+seed: 42
+precision: bf16
+optimizer: adamw
+backbone_lr: 2.0e-05
+head_lr: 0.0002
+weight_decay: 0.0001
+warmup_epochs: 10
+min_lr_ratio: 0.01
+label_smoothing: 0.1
+triplet_margin: 0.3
+triplet_temperature: 0.1
+occlusion_probability: 0.6
+occlusion_ramp_epochs: 30
+consistency_start: 10
+consistency_ramp: 10
+loss_weights:
+  global_ce: 1.0
+  foreground_ce: 1.0
+  local_ce: 0.5
+  global_triplet: 1.0
+  local_triplet: 0.5
+  segmentation: 0.5
+  consistency: 0.1
+  concat_ce: 0.0
+  cfcon: 0.0
+gradient_clip: 5.0
+diagnostic_interval: 100
+gradient_patience: 5
+fail_fast: true
+min_label_usable_fraction: 0.5
+log_interval: 20
+checkpoint_period: 10
+eval_period: 0
+distance_chunk: 128
+global_weight: 0.4
+foreground_weight: 0.2
+flip_test: false
+rerank: none

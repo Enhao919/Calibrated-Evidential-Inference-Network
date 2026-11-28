@@ -1,0 +1,50 @@
+method: vei
+head_architecture: bpbreid
+bpbreid_msf: true
+part_policy: anatomical8
+identity_masks_detached: false
+data_root: ../data/Occluded-Duke
+pretrained: ../pretrained/swin_base.pth
+label_root: ../data/bpbreid_vei8
+output_dir: ../outputs/B1_bpbreid_msf
+image_size:
+- 384
+- 128
+feature_dim: 512
+semantic_weight: 0.2
+batch_size: 64
+instances: 4
+test_batch_size: 64
+workers: 8
+epochs: 120
+eval_period: 15
+checkpoint_period: 0
+thin_best: true
+optimizer: sgd
+sgd_nesterov: false
+backbone_lr: 0.0002
+head_lr: 0.008
+weight_decay: 0.0001
+warmup_epochs: 5
+gradient_clip: 0.0
+precision: bf16
+view_layout: single
+single_erase_probability: 0.5
+retrieval_rule: bpbreid
+visibility_threshold: 0.0
+visibility_min_tokens: 1
+triplet_margin: 0.3
+label_smoothing: 0.1
+loss_weights:
+  global_ce: 1.0
+  foreground_ce: 1.0
+  concat_ce: 1.0
+  local_ce: 0.0
+  global_triplet: 0.0
+  local_triplet: 1.0
+  segmentation: 0.35
+  consistency: 0.0
+  cfcon: 0.0
+seed: 42
+validation_fraction: 0.0
+diagnostic_interval: 100

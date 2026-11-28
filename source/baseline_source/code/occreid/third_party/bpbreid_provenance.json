@@ -1,0 +1,11 @@
+{
+  "source": "C:\\Users\\Enho\\Downloads\\keypoint_promptable_reidentification-main\\torchreid\\models\\kpr.py",
+  "source_sha256": "153b704c01c07054556455ef33a9115092fc9682b51c31a8c0f0766412d769a0",
+  "class_sha256": {
+    "MultiStageFusion": "ccbab3d46796266dde1e4d16751ebe71b126e5cee1dd3baa6a7be374e2af347b",
+    "BeforePoolingDimReduceLayer": "8e5aa01193ea34366444f7deae1cdb49b4bab4916a27c8fc38b227f8ee1b8621",
+    "AfterPoolingDimReduceLayer": "a1c570d757b2cddd7cb4833bc1f36144ce005de4963ea3d7ff4745fd36773cee",
+    "PixelToPartClassifier": "57d65bf8f3c92de784466f506dd46f97a568831dea85adefb2beaa80bf8d46cd",
+    "BNClassifier": "31dd4105812b8c7281acf1a986ef752ba08be77f3f7800569440560f09ac44c7"
+  }
+}
